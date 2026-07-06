@@ -24,7 +24,7 @@ import lombok.NoArgsConstructor;
 public class Character {
     @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private long CharacterId;
+  private long id;
 
   @Column(nullable = false)
   private String name;
