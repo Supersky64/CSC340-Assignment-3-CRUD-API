@@ -10,6 +10,8 @@ public interface CharacterRepository extends JpaRepository<Character, Long> {
     List<Character> findByNameContainingIgnoreCaseOrDescriptionContainingIgnoreCase(String nameKeyword,
             String descriptionKeyword);
 
+    List<Character> findByRoleContainingIgnoreCase(String role);
+
     List<Character> findByUniverseContainingIgnoreCase(String universe);
 
 }

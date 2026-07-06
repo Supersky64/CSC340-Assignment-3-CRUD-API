@@ -71,19 +71,19 @@ public class CharacterApiController {
 
   @GetMapping("/search")
   public ResponseEntity<List<Character>> searchCharacter(@RequestParam String query) {
-    List<Character> characters = characterService.searchCharacter(query);
+    List<Character> characters = characterService.searchCharacters(query);
     return ResponseEntity.ok(characters);
   }
 
-  @GetMapping("/name")
-  public ResponseEntity<List<Character>> getCharacterByName(@RequestParam String name) {
-    List<Character> characters = characterService.getCharacterByName(name);
+  @GetMapping("/role")
+  public ResponseEntity<List<Character>> getCharacterByRole(@RequestParam String role) {
+    List<Character> characters = characterService.getCharactersByRole(role);
     return ResponseEntity.ok(characters);
   }
 
   @GetMapping("/universe")
   public ResponseEntity<List<Character>> getCharacterByUniverse(@RequestParam String universe) {
-    List<Character> characters = characterService.getCharacterByUniverse(universe);
+    List<Character> characters = characterService.getCharactersByUniverse(universe);
     return ResponseEntity.ok(characters);
   }
 
