@@ -1,0 +1,57 @@
+package com.csc340.crud_api.characters;
+
+import java.time.LocalDateTime;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "characters")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Character {
+    @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private long CharacterId;
+
+  @Column(nullable = false)
+  private String name;
+
+  @Column(nullable = false)
+  private String universe;
+
+  @Column(nullable = false)
+  private String role;
+
+  @Column(nullable = false, columnDefinition = "TEXT")
+  private String description;
+
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
+  private LocalDateTime createdAt;
+
+  public Character(String name, String universe, String role, String description) {
+    this.name = name;
+    this.role = role;
+    this.universe = universe;
+    this.description = description;
+  }
+
+  @PrePersist
+  @PreUpdate
+  protected void onUpdate() {
+    this.createdAt = LocalDateTime.now();
+  }
+
+}

@@ -1,13 +1,13 @@
-package com.example.demo;
+package com.csc340.crud_api;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class DemoApplication {
+public class CrudApiApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(DemoApplication.class, args);
+		SpringApplication.run(CrudApiApplication.class, args);
 	}
 
 }
