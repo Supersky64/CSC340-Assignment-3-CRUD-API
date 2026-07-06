@@ -3,6 +3,8 @@ package com.csc340.crud_api.characters;
 import java.time.LocalDateTime;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -16,6 +18,14 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+@JsonPropertyOrder({
+    "id",
+    "name",
+    "universe",
+    "role",
+    "description",
+    "createdAt"
+})
 @Entity
 @Table(name = "characters")
 @Data
