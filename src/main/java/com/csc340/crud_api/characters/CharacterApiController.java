@@ -87,4 +87,35 @@ public class CharacterApiController {
     return ResponseEntity.ok(characters);
   }
 
+  @GetMapping("/description")
+  public ResponseEntity<List<Character>> getCharacterByDescription(@RequestParam String description) {
+    List<Character> characters = characterService.getCharactersByDescription(description);
+    return ResponseEntity.ok(characters);
+  }
+
+  @GetMapping("/background")
+  public ResponseEntity<List<Character>> getCharacterByBackground(@RequestParam String background) {
+    List<Character> characters = characterService.getCharactersByBackground(background);
+    return ResponseEntity.ok(characters);
+  }
+
+  @GetMapping("/abilities")
+  public ResponseEntity<List<Character>> getCharacterByAbilities(@RequestParam String abilities) {
+    List<Character> characters = characterService.getCharactersByAbilities(abilities);
+    return ResponseEntity.ok(characters);
+  }
+
+  @GetMapping("/personality")
+  public ResponseEntity<List<Character>> getCharacterByPersonality(@RequestParam String personality) {
+    List<Character> characters = characterService.getCharactersByPersonality(personality);
+    return ResponseEntity.ok(characters);
+  }
+
+  @GetMapping("/firstAppearance")
+  public ResponseEntity<List<Character>> getCharacterByFirstAppearance(@RequestParam String firstAppearance) {
+    List<Character> characters = characterService.getCharactersByFirstAppearance(firstAppearance);
+    return ResponseEntity.ok(characters);
+  }
+  
+
 }

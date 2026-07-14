@@ -39,6 +39,10 @@ public class CharacterService {
       existingCharacter.setRole(updatedCharacter.getRole());
       existingCharacter.setUniverse(updatedCharacter.getUniverse());
       existingCharacter.setDescription(updatedCharacter.getDescription());
+      existingCharacter.setBackground(updatedCharacter.getBackground());
+      existingCharacter.setAbilities(updatedCharacter.getAbilities());
+      existingCharacter.setPersonality(updatedCharacter.getPersonality());
+      existingCharacter.setFirstAppearance(updatedCharacter.getFirstAppearance());
       return characterRepository.save(existingCharacter);
     }
     return null;
@@ -62,6 +66,26 @@ public class CharacterService {
 
   public List<Character> getCharactersByUniverse(String universe) {
     return characterRepository.findByUniverseContainingIgnoreCase(universe);
+  }
+
+  public List<Character> getCharactersByBackground(String background) {
+    return characterRepository.findByBackgroundContainingIgnoreCase(background);
+  }
+
+  public List<Character> getCharactersByAbilities(String abilities) {
+    return characterRepository.findByAbilitiesContainingIgnoreCase(abilities);
+  }
+
+  public List<Character> getCharactersByDescription(String keyword) {
+    return characterRepository.findByNameContainingIgnoreCaseOrDescriptionContainingIgnoreCase(keyword, keyword);
+  }
+
+  public List<Character> getCharactersByPersonality(String personality) {
+    return characterRepository.findByPersonalityContainingIgnoreCase(personality);
+  }
+
+  public List<Character> getCharactersByFirstAppearance(String firstAppearance) {
+    return characterRepository.findByFirstAppearanceContainingIgnoreCase(firstAppearance);
   }
 
   public void saveCharacterImage(Character character, MultipartFile imageFile) {

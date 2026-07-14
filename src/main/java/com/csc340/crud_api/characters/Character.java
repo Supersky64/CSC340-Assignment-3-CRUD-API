@@ -45,21 +45,38 @@ public class Character {
   @Column(nullable = false)
   private String role;
 
-  @Column(nullable = false)
   private String imageUrl;
 
   @Column(nullable = false, columnDefinition = "TEXT")
   private String description;
 
+  @Column(columnDefinition = "TEXT")
+  private String background;
+
+  @Column(columnDefinition = "TEXT")
+  private String abilities;
+
+  @Column(columnDefinition = "TEXT")
+  private String personality;
+
+  @Column(columnDefinition = "TEXT")
+  private String firstAppearance;
+
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
   private LocalDateTime createdAt;
 
-  public Character(String name, String universe, String role, String imageUrl, String description) {
+  public Character(String name, String universe, String role, String imageUrl, 
+    String description, String background, String abilities, String personality, String firstAppearance) {
+    
     this.name = name;
     this.role = role;
     this.universe = universe;
     this.imageUrl = imageUrl;
     this.description = description;
+    this.background = background;
+    this.abilities = abilities;
+    this.personality = personality;
+    this.firstAppearance = firstAppearance;
   }
 
   @PrePersist

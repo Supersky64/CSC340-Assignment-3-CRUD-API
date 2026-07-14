@@ -11,8 +11,8 @@
 <body>
 
     <nav>
-        <a href="/">Home</a>
-        <a href="/characters">Characters</a>
+        <a href="/characters">Home</a>
+        <a href="/characters/about">About</a>
         <a href="/characters/new">Add Character</a>
     </nav>
 
