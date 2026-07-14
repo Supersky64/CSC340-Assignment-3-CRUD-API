@@ -1,12 +1,20 @@
 package com.csc340.crud_api.characters;
 
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 public class CharacterService {
     private final CharacterRepository characterRepository;
+
+    private static final String UPLOAD_DIR = "src/main/resources/static/images/";
 
     public CharacterService(CharacterRepository characterRepository) {
     this.characterRepository = characterRepository;
@@ -56,4 +64,23 @@ public class CharacterService {
     return characterRepository.findByUniverseContainingIgnoreCase(universe);
   }
 
+  public void saveCharacterImage(Character character, MultipartFile imageFile) {
+    String originalFilename = imageFile.getOriginalFilename();
+
+    try {
+      String fileExtension = originalFilename.substring(originalFilename.lastIndexOf(".") + 1);
+      String fileName = "character_" + character.getId() + "." + fileExtension;
+      Path filePath = Paths.get(UPLOAD_DIR + fileName);
+      InputStream inputStream = imageFile.getInputStream();
+
+      Files.createDirectories(Paths.get(UPLOAD_DIR));
+      Files.copy(inputStream, filePath, StandardCopyOption.REPLACE_EXISTING);
+
+      character.setImageUrl(fileName);
+      characterRepository.save(character);
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+  }
+  
 }

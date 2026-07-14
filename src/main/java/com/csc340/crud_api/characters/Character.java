@@ -45,16 +45,20 @@ public class Character {
   @Column(nullable = false)
   private String role;
 
+  @Column(nullable = false)
+  private String imageUrl;
+
   @Column(nullable = false, columnDefinition = "TEXT")
   private String description;
 
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
   private LocalDateTime createdAt;
 
-  public Character(String name, String universe, String role, String description) {
+  public Character(String name, String universe, String role, String imageUrl, String description) {
     this.name = name;
     this.role = role;
     this.universe = universe;
+    this.imageUrl = imageUrl;
     this.description = description;
   }
 
